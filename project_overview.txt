@@ -1,0 +1,49 @@
+PROJECT UNDERSTANDING PROMPT
+I am building a local-first guest management system for a small guesthouse called located in Balaju, Kathmandu, Nepal. 
+Before writing any code, I want you to fully understand what I am building, why I am building it, and the constraints I am working within.
+
+The Problem I Am Solving
+Right now, the guesthouse manages everything using physical books — guest registrations, room assignments, meal records, and billing. 
+This creates several painful problems. 
+When the manager is away from the counter, no one can quickly calculate how much a guest owes because they have to search through multiple books manually. 
+The owner, who lives separately, has no way to see what is happening at the guesthouse in real time. 
+Checkout becomes slow and error-prone. There is no easy way to see revenue summaries or upcoming arrivals at a glance.
+
+What I Am Building
+I am building a Progressive Web App (PWA) that runs locally on a single device (likely an old Android phone or a counter PC) which acts as the server. 
+All other devices — including the owner's personal mobile phone — connect to this server through Tailscale, 
+which is a free VPN tool that allows remote access from anywhere without any hosting cost. The entire app must work without any paid hosting or cloud services. 
+The database will be SQLite, stored as a single file, so migrating to a new server device in the future is as simple as copying one file. 
+Because it is a PWA, the owner and staff can add it to their phone home screen and use it like a native mobile app without any App Store or Play Store involvement. 
+The PWA must also support basic offline viewing of cached data so that if the connection drops temporarily, the last loaded information remains visible.
+
+The Users
+There are two main types of users. The first is the counter staff, which may include new or inexperienced employees who need a very simple 
+and forgiving interface. 
+The second is the owner, an older person from a village background with very limited technology experience, 
+who will primarily use his mobile phone to monitor the guesthouse remotely. 
+The UI must therefore be extremely simple, clean, and intuitive — no unnecessary complexity, no jargon, large readable buttons and 
+text, and a design that someone with minimal tech experience can understand within minutes.
+
+Core Features Required
+The system must handle guest check-in, where staff record the guest's name, contact, room assigned, and expected check-out date. 
+It must handle check-out, where the system automatically calculates the total bill based on nights stayed and meals consumed, 
+so no one has to search through books. It must track room occupancy in real time, showing which rooms are occupied, which are vacant, 
+and who is in each room. 
+It must track meals per guest — specifically whether each guest had vegetarian dal bhat, chicken dal bhat, or egg dal bhat for each meal, 
+since this affects their final bill. It must record scheduled arrivals, showing which guests are expected to arrive and at what time. 
+It must show revenue summaries broken down by day, week, month, and year. 
+And finally, it must show a dashboard overview — total guests currently staying, total checkouts today, occupied vs vacant rooms, 
+and today's revenue — all visible at a glance.
+
+Technology Stack
+The backend will be built with Python and Flask. The database will be SQLite. 
+The frontend will be built using CSS JS for a clean, mobile-responsive, professional looking UI without the complexity of heavy frontend frameworks. 
+The PWA layer will consist of three simple additions — a manifest.json file defining the app name, icon, and theme colors, a service_worker.js file handling offline caching of key pages, and a single app icon image. The app will run on a local network and be accessible remotely via Tailscale. 
+The entire codebase should be simple enough that a junior developer or even a motivated non-developer could maintain it.
+
+Key Constraints to Always Remember
+There is zero budget for hosting. The system must work even if the internet goes down, as long as devices are on the same local network. 
+The UI must be usable by someone who is not comfortable with technology. 
+The server device may be a low-spec old Android phone running Termux, so the app must be lightweight. 
+Data must be easy to back up — ideally just copying the single SQLite file to Google Drive or a USB drive.

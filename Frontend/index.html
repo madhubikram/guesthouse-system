@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e2a54" />
+    <meta
+      name="description"
+      content="Guest House Management System — Balaju, Kathmandu"
+    />
+    <title>Guest House — Balaju</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="toast-container"></div>
+    <div class="sidebar-overlay"></div>
+
+    <!-- ══ APP LAYOUT ══════════════════════════════════════════════════ -->
+    <div class="app-layout">
+      <!-- ── Sidebar ────────────────────────────────────────────────── -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-name">🏨 Guest House</div>
+          <div class="logo-sub">Balaju, Kathmandu</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-item" data-view="dashboard" data-label="Dashboard">
+            <span class="nav-icon">📊</span> Dashboard
+          </div>
+          <div class="nav-item" data-view="rooms" data-label="Rooms">
+            <span class="nav-icon">🏠</span> Rooms
+          </div>
+          <div class="nav-item" data-view="checkin" data-label="Check In">
+            <span class="nav-icon">➕</span> Check In
+          </div>
+          <div class="nav-item" data-view="checkout" data-label="Check Out">
+            <span class="nav-icon">🚪</span> Check Out
+          </div>
+          <div class="nav-item" data-view="meals" data-label="Meals">
+            <span class="nav-icon">🍽️</span> Meals
+          </div>
+          <div class="nav-item" data-view="arrivals" data-label="Arrivals">
+            <span class="nav-icon">📅</span> Arrivals
+          </div>
+          <div class="nav-item" data-view="revenue" data-label="Revenue">
+            <span class="nav-icon">💰</span> Revenue
+          </div>
+          <div class="nav-item" data-view="history" data-label="History">
+            <span class="nav-icon">📜</span> History
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          Guesthouse Management<br />
+          <span id="server-version" style="font-size: 0.7rem">v1.0</span>
+        </div>
+      </aside>
+
+      <!-- ── Main Content ───────────────────────────────────────────── -->
+      <div class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+          <div style="display: flex; align-items: center; gap: 1rem">
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+              ☰
+            </button>
+            <span id="top-bar-title" class="top-bar-title">Dashboard</span>
+          </div>
+          <span id="top-bar-date" class="top-bar-date"></span>
+        </header>
+
+        <main class="page-body">
+          <!-- ════════ DASHBOARD VIEW ════════════════════════════════ -->
+          <section id="view-dashboard" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">Good day! 👋</div>
+                <div class="page-subtitle">
+                  Here's what's happening at the guesthouse today.
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-cards" id="dashboard-stats">
+              <!-- filled by JS -->
+            </div>
+
+            <div class="card" style="margin-bottom: 1rem">
+              <div class="section-title">⚡ Quick Actions</div>
+              <div
+                id="dash-quick"
+                style="display: flex; flex-wrap: wrap; gap: 0.75rem"
+              ></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">🛎️ Current Guests</div>
+              <div id="dash-guests"><!-- filled by JS --></div>
+            </div>
+          </section>
+
+          <!-- ════════ ROOMS VIEW ════════════════════════════════════ -->
+          <section id="view-rooms" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">🏠 Rooms</div>
+                <div class="page-subtitle">
+                  Real-time occupancy status of all rooms
+                </div>
+              </div>
+              <div
+                id="rooms-summary"
+                style="display: flex; gap: 0.5rem; flex-wrap: wrap"
+              ></div>
+            </div>
+            <div class="room-grid" id="rooms-grid"><!-- filled by JS --></div>
+          </section>
+
+          <!-- Room Detail Modal -->
+          <div class="modal-overlay" id="room-detail-modal">
+            <div class="modal">
+              <div class="modal-header">
+                <span class="modal-title">Room Details</span>
+                <button
+                  class="modal-close"
+                  onclick="closeModal('room-detail-modal')"
+                >
+                  ✕
+                </button>
+              </div>
+              <div id="room-detail-body"></div>
+            </div>
+          </div>
+
+          <!-- ════════ CHECK-IN VIEW ════════════════════════════════ -->
+          <section id="view-checkin" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">➕ Check In Guest</div>
+                <div class="page-subtitle">
+                  Register a new guest and assign them a room
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="max-width: 600px">
+              <form id="checkin-form" onsubmit="submitCheckIn(event)">
+                <div class="form-grid">
+                  <div class="form-group form-full">
+                    <label class="form-label" for="ci-name"
+                      >Guest Name <span class="req">*</span></label
+                    >
+                    <input
+                      id="ci-name"
+                      class="form-input"
+                      type="text"
+                      placeholder="Full name"
+                      required
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="form-group form-full">
+                    <label class="form-label" for="ci-contact"
+                      >Phone / Contact</label
+                    >
+                    <input
+                      id="ci-contact"
+                      class="form-input"
+                      type="tel"
+                      placeholder="98XXXXXXXX"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="form-group form-full">
+                    <label class="form-label" for="ci-room"
+                      >Room <span class="req">*</span></label
+                    >
+                    <select id="ci-room" class="form-select" required>
+                      <option value="">Loading rooms…</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ci-checkin-date"
+                      >Check-In Date <span class="req">*</span></label
+                    >
+                    <input
+                      id="ci-checkin-date"
+                      class="form-input"
+                      type="date"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ci-checkout-date"
+                      >Expected Check-Out <span class="req">*</span></label
+                    >
+                    <input
+                      id="ci-checkout-date"
+                      class="form-input"
+                      type="date"
+                      required
+                    />
+                  </div>
+                </div>
+                <div style="margin-top: 1.5rem">
+                  <button type="submit" class="btn btn-primary btn-lg btn-full">
+                    ✅ Check In Guest
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ════════ CHECK-OUT VIEW ═══════════════════════════════ -->
+          <section id="view-checkout" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">🚪 Check Out</div>
+                <div class="page-subtitle">
+                  Select a guest to process checkout and view bill
+                </div>
+              </div>
+            </div>
+            <div id="checkout-guest-list"><!-- filled by JS --></div>
+          </section>
+
+          <!-- Checkout Modal -->
+          <div class="modal-overlay" id="checkout-modal">
+            <div class="modal">
+              <div class="modal-header">
+                <span class="modal-title"
+                  >Checkout — <span id="co-guest-name"></span
+                ></span>
+                <button
+                  class="modal-close"
+                  onclick="closeModal('checkout-modal')"
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="form-group" style="margin-bottom: 1rem">
+                <label class="form-label" for="co-checkout-date"
+                  >Actual Checkout Date</label
+                >
+                <input type="date" id="co-checkout-date" class="form-input" />
+              </div>
+              <input type="hidden" id="co-guest-id" />
+              <div class="bill-box" id="bill-preview">
+                <!-- filled by JS -->
+              </div>
+              <div class="modal-footer">
+                <button
+                  class="btn btn-ghost"
+                  onclick="closeModal('checkout-modal')"
+                >
+                  Cancel
+                </button>
+                <button
+                  class="btn btn-success"
+                  id="co-confirm-btn"
+                  onclick="confirmCheckout()"
+                >
+                  ✅ Confirm Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ════════ MEALS VIEW ════════════════════════════════════ -->
+          <section id="view-meals" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">🍽️ Meals</div>
+                <div class="page-subtitle">
+                  Log meals for guests — dal bhat tracking
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                align-items: start;
+              "
+            >
+              <!-- Log meal form -->
+              <div class="card">
+                <div class="section-title">Log a Meal</div>
+                <form onsubmit="submitMeal(event)">
+                  <div style="display: flex; flex-direction: column; gap: 1rem">
+                    <div class="form-group">
+                      <label class="form-label"
+                        >Guest <span class="req">*</span></label
+                      >
+                      <select
+                        id="meal-guest-sel"
+                        class="form-select"
+                        onchange="onMealGuestChange()"
+                        required
+                      >
+                        <option value="">-- Select Guest --</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label"
+                        >Meal Type <span class="req">*</span></label
+                      >
+                      <select
+                        id="meal-type"
+                        class="form-select"
+                        onchange="onMealTypeChange()"
+                        required
+                      >
+                        <option value="veg_dalbhat">
+                          🥦 Veg Dal Bhat (Rs. 150)
+                        </option>
+                        <option value="egg_dalbhat">
+                          🥚 Egg Dal Bhat (Rs. 200)
+                        </option>
+                        <option value="chicken_dalbhat">
+                          🍗 Chicken Dal Bhat (Rs. 250)
+                        </option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Meal Time</label>
+                      <select id="meal-time" class="form-select">
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch" selected>Lunch</option>
+                        <option value="dinner">Dinner</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Date</label>
+                      <input type="date" id="meal-date" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Price (Rs.)</label>
+                      <input
+                        type="number"
+                        id="meal-price"
+                        class="form-input"
+                        value="150"
+                        min="0"
+                      />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                      + Log Meal
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Guest meal history -->
+              <div>
+                <div id="meal-guest-meals"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════ ARRIVALS VIEW ════════════════════════════════ -->
+          <section id="view-arrivals" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">📅 Arrivals</div>
+                <div class="page-subtitle">
+                  Schedule and track upcoming guests
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1.5fr;
+                gap: 1rem;
+                align-items: start;
+              "
+            >
+              <!-- Add arrival form -->
+              <div class="card">
+                <div class="section-title">Schedule Arrival</div>
+                <form onsubmit="submitArrival(event)">
+                  <div style="display: flex; flex-direction: column; gap: 1rem">
+                    <div class="form-group">
+                      <label class="form-label"
+                        >Guest Name <span class="req">*</span></label
+                      >
+                      <input
+                        id="arr-name"
+                        class="form-input"
+                        type="text"
+                        placeholder="Full name"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Contact</label>
+                      <input
+                        id="arr-contact"
+                        class="form-input"
+                        type="tel"
+                        placeholder="98XXXXXXXX"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Preferred Room</label>
+                      <select id="arr-room" class="form-select">
+                        <option value="">-- No room assigned yet --</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label"
+                        >Expected Arrival <span class="req">*</span></label
+                      >
+                      <input
+                        id="arr-date"
+                        class="form-input"
+                        type="datetime-local"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Notes</label>
+                      <textarea
+                        id="arr-notes"
+                        class="form-textarea"
+                        placeholder="Any special requests…"
+                      ></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                      + Schedule Arrival
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Arrivals list -->
+              <div>
+                <div id="arrivals-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════ REVENUE VIEW ═════════════════════════════════ -->
+          <section id="view-revenue" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">💰 Revenue</div>
+                <div class="page-subtitle">
+                  Income summary broken down by period
+                </div>
+              </div>
+            </div>
+
+            <div class="tabs">
+              <button
+                class="tab-btn active"
+                data-period="day"
+                onclick="loadRevenue('day')"
+              >
+                Today
+              </button>
+              <button
+                class="tab-btn"
+                data-period="week"
+                onclick="loadRevenue('week')"
+              >
+                This Week
+              </button>
+              <button
+                class="tab-btn"
+                data-period="month"
+                onclick="loadRevenue('month')"
+              >
+                This Month
+              </button>
+              <button
+                class="tab-btn"
+                data-period="year"
+                onclick="loadRevenue('year')"
+              >
+                This Year
+              </button>
+            </div>
+
+            <div class="card" style="margin-bottom: 1rem">
+              <div id="revenue-summary"><!-- filled by JS --></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">📈 Last 7 Days</div>
+              <div class="rev-chart" id="revenue-chart">
+                <!-- filled by JS -->
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════ HISTORY VIEW ════════════════════════════════ -->
+          <section id="view-history" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title">📜 Guest History</div>
+                <div class="page-subtitle">All previous guest checkouts</div>
+              </div>
+            </div>
+            <div id="history-list"><!-- filled by JS --></div>
+          </section>
+        </main>
+      </div>
+      <!-- /.main-content -->
+    </div>
+    <!-- /.app-layout -->
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
