@@ -3,12 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1e2a54" />
-    <meta
-      name="description"
-      content="Guest House Management System — Balaju, Kathmandu"
-    />
-    <title>Guest House — Balaju</title>
+    <meta name="theme-color" content="#1e1b4b" />
+    <meta name="description" content="Hotel Mount Monal — Balaju, Kathmandu" />
+    <title>Hotel Mount Monal — Balaju</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -16,45 +13,92 @@
     <div id="toast-container"></div>
     <div class="sidebar-overlay"></div>
 
+    <!-- ══ LOGIN SCREEN ══════════════════════════════════════════════ -->
+    <div id="login-screen" class="login-screen"></div>
+
     <!-- ══ APP LAYOUT ══════════════════════════════════════════════════ -->
-    <div class="app-layout">
+    <div class="app-layout" id="app-layout" style="display: none">
       <!-- ── Sidebar ────────────────────────────────────────────────── -->
       <aside class="sidebar">
         <div class="sidebar-logo">
-          <div class="logo-name">🏨 Guest House</div>
-          <div class="logo-sub">Balaju, Kathmandu</div>
+          <span class="logo-icon">🏨</span>
+          <div>
+            <div class="logo-text" data-i18n="appName">Hotel Mount Monal</div>
+            <div class="logo-sub" data-i18n="appSub">Balaju, Kathmandu</div>
+          </div>
         </div>
 
         <nav class="sidebar-nav">
-          <div class="nav-item" data-view="dashboard" data-label="Dashboard">
-            <span class="nav-icon">📊</span> Dashboard
+          <div
+            class="nav-item active"
+            data-view="dashboard"
+            data-i18n-nav="navDashboard"
+          >
+            <span class="nav-icon">📊</span>
+            <span data-i18n="navDashboard">Dashboard</span>
           </div>
-          <div class="nav-item" data-view="rooms" data-label="Rooms">
-            <span class="nav-icon">🏠</span> Rooms
+          <div class="nav-item" data-view="rooms" data-i18n-nav="navRooms">
+            <span class="nav-icon">🏠</span>
+            <span data-i18n="navRooms">Rooms</span>
           </div>
-          <div class="nav-item" data-view="checkin" data-label="Check In">
-            <span class="nav-icon">➕</span> Check In
+          <div class="nav-item" data-view="checkin" data-i18n-nav="navCheckin">
+            <span class="nav-icon">➕</span>
+            <span data-i18n="navCheckin">Check In</span>
           </div>
-          <div class="nav-item" data-view="checkout" data-label="Check Out">
-            <span class="nav-icon">🚪</span> Check Out
+          <div
+            class="nav-item"
+            data-view="checkout"
+            data-i18n-nav="navCheckout"
+          >
+            <span class="nav-icon">🚪</span>
+            <span data-i18n="navCheckout">Check Out</span>
           </div>
-          <div class="nav-item" data-view="meals" data-label="Meals">
-            <span class="nav-icon">🍽️</span> Meals
+          <div class="nav-item" data-view="meals" data-i18n-nav="navMeals">
+            <span class="nav-icon">🍽️</span>
+            <span data-i18n="navMeals">Meals</span>
           </div>
-          <div class="nav-item" data-view="arrivals" data-label="Arrivals">
-            <span class="nav-icon">📅</span> Arrivals
+          <div class="nav-item" data-view="extras" data-i18n-nav="navExtras">
+            <span class="nav-icon">🏷️</span>
+            <span data-i18n="navExtras">Extra Charges</span>
           </div>
-          <div class="nav-item" data-view="revenue" data-label="Revenue">
-            <span class="nav-icon">💰</span> Revenue
+          <div
+            class="nav-item"
+            data-view="arrivals"
+            data-i18n-nav="navArrivals"
+          >
+            <span class="nav-icon">📅</span>
+            <span data-i18n="navArrivals">Arrivals</span>
           </div>
-          <div class="nav-item" data-view="history" data-label="History">
-            <span class="nav-icon">📜</span> History
+          <div class="nav-item" data-view="revenue" data-i18n-nav="navRevenue">
+            <span class="nav-icon">💰</span>
+            <span data-i18n="navRevenue">Revenue</span>
+          </div>
+          <div class="nav-item" data-view="history" data-i18n-nav="navHistory">
+            <span class="nav-icon">📜</span>
+            <span data-i18n="navHistory">History</span>
+          </div>
+          <div
+            class="nav-item"
+            data-view="settings"
+            data-i18n-nav="navSettings"
+          >
+            <span class="nav-icon">⚙️</span>
+            <span data-i18n="navSettings">Settings</span>
           </div>
         </nav>
 
         <div class="sidebar-footer">
-          Guesthouse Management<br />
-          <span id="server-version" style="font-size: 0.7rem">v1.0</span>
+          <div class="footer-text" data-i18n="footerApp">
+            Hotel Mount Monal · v3.0
+          </div>
+          <button
+            id="logout-btn"
+            class="btn-logout"
+            onclick="logout()"
+            data-i18n="logoutBtn"
+          >
+            Logout
+          </button>
         </div>
       </aside>
 
@@ -72,41 +116,51 @@
         </header>
 
         <main class="page-body">
-          <!-- ════════ DASHBOARD VIEW ════════════════════════════════ -->
-          <section id="view-dashboard" class="view">
+          <section id="view-dashboard" class="view active">
             <div class="page-header">
               <div>
-                <div class="page-title">Good day! 👋</div>
-                <div class="page-subtitle">
+                <div class="page-title" data-i18n="pageDashTitle">
+                  📊 Dashboard
+                </div>
+                <div class="page-subtitle" data-i18n="pageDashSub">
                   Here's what's happening at the guesthouse today.
                 </div>
               </div>
             </div>
+            <div class="stat-cards" id="dashboard-stats"></div>
 
-            <div class="stat-cards" id="dashboard-stats">
-              <!-- filled by JS -->
+            <!-- Pending Dues Warning -->
+            <div id="dash-dues"></div>
+
+            <div class="card" style="margin-bottom: 1.25rem">
+              <div class="section-title" data-i18n="quickActions">
+                ⚡ Quick Actions
+              </div>
+              <div id="dash-quick" class="quick-actions"></div>
             </div>
-
+            <!-- 30-day revenue chart -->
             <div class="card" style="margin-bottom: 1rem">
-              <div class="section-title">⚡ Quick Actions</div>
-              <div
-                id="dash-quick"
-                style="display: flex; flex-wrap: wrap; gap: 0.75rem"
-              ></div>
+              <div class="section-title" data-i18n="chartRevenue">
+                📊 Revenue Trend (30 Days)
+              </div>
+              <div id="dash-chart"></div>
             </div>
-
             <div class="card">
-              <div class="section-title">🛎️ Current Guests</div>
-              <div id="dash-guests"><!-- filled by JS --></div>
+              <div class="section-title" data-i18n="dashCurrentGuests">
+                🛎️ Current Guests
+              </div>
+              <div id="dash-guests"></div>
             </div>
           </section>
 
-          <!-- ════════ ROOMS VIEW ════════════════════════════════════ -->
+          <!-- ════════ ROOMS ════════════════════════════════════════ -->
           <section id="view-rooms" class="view">
             <div class="page-header">
               <div>
-                <div class="page-title">🏠 Rooms</div>
-                <div class="page-subtitle">
+                <div class="page-title" data-i18n="pageRoomsTitle">
+                  🏠 Rooms
+                </div>
+                <div class="page-subtitle" data-i18n="pageRoomsSub">
                   Real-time occupancy status of all rooms
                 </div>
               </div>
@@ -115,14 +169,16 @@
                 style="display: flex; gap: 0.5rem; flex-wrap: wrap"
               ></div>
             </div>
-            <div class="room-grid" id="rooms-grid"><!-- filled by JS --></div>
+            <div class="room-grid" id="rooms-grid"></div>
           </section>
 
           <!-- Room Detail Modal -->
           <div class="modal-overlay" id="room-detail-modal">
             <div class="modal">
               <div class="modal-header">
-                <span class="modal-title">Room Details</span>
+                <span class="modal-title" data-i18n="roomDetailTitle"
+                  >Room Details</span
+                >
                 <button
                   class="modal-close"
                   onclick="closeModal('room-detail-modal')"
@@ -134,57 +190,162 @@
             </div>
           </div>
 
-          <!-- ════════ CHECK-IN VIEW ════════════════════════════════ -->
+          <!-- ════════ CHECK-IN ════════════════════════════════════ -->
           <section id="view-checkin" class="view">
             <div class="page-header">
               <div>
-                <div class="page-title">➕ Check In Guest</div>
-                <div class="page-subtitle">
+                <div class="page-title" data-i18n="pageCheckinTitle">
+                  ➕ Check In Guest
+                </div>
+                <div class="page-subtitle" data-i18n="pageCheckinSub">
                   Register a new guest and assign them a room
                 </div>
               </div>
             </div>
-
             <div class="card" style="max-width: 600px">
               <form id="checkin-form" onsubmit="submitCheckIn(event)">
                 <div class="form-grid">
+                  <!-- Guest Name -->
                   <div class="form-group form-full">
-                    <label class="form-label" for="ci-name"
-                      >Guest Name <span class="req">*</span></label
-                    >
+                    <label class="form-label" for="ci-name">
+                      <span data-i18n="labelName">Guest Name</span>
+                      <span class="req">*</span>
+                    </label>
                     <input
                       id="ci-name"
                       class="form-input"
                       type="text"
                       placeholder="Full name"
+                      data-i18n-placeholder="placeholderName"
                       required
                       autocomplete="off"
                     />
                   </div>
+                  <!-- Phone -->
                   <div class="form-group form-full">
-                    <label class="form-label" for="ci-contact"
-                      >Phone / Contact</label
-                    >
+                    <label class="form-label" for="ci-contact">
+                      <span data-i18n="labelPhone">Phone / Contact</span>
+                    </label>
                     <input
                       id="ci-contact"
                       class="form-input"
                       type="tel"
                       placeholder="98XXXXXXXX"
+                      data-i18n-placeholder="placeholderPhone"
                       autocomplete="off"
                     />
                   </div>
-                  <div class="form-group form-full">
-                    <label class="form-label" for="ci-room"
-                      >Room <span class="req">*</span></label
-                    >
-                    <select id="ci-room" class="form-select" required>
-                      <option value="">Loading rooms…</option>
+                  <!-- ID Type -->
+                  <div class="form-group">
+                    <label class="form-label" for="ci-id-type">
+                      <span data-i18n="labelIdType">ID Type</span>
+                      <span class="req">*</span>
+                    </label>
+                    <select id="ci-id-type" class="form-select" required>
+                      <option value="citizenship" data-i18n="idCitizenship">
+                        Citizenship
+                      </option>
+                      <option value="passport" data-i18n="idPassport">
+                        Passport
+                      </option>
+                      <option value="license" data-i18n="idDrivingLicense">
+                        Driving License
+                      </option>
+                      <option value="voter_id" data-i18n="idVoterID">
+                        Voter ID
+                      </option>
                     </select>
                   </div>
+                  <!-- ID Number -->
                   <div class="form-group">
-                    <label class="form-label" for="ci-checkin-date"
-                      >Check-In Date <span class="req">*</span></label
+                    <label class="form-label" for="ci-id-number">
+                      <span data-i18n="labelIdNumber">ID Number</span>
+                      <span class="req">*</span>
+                    </label>
+                    <input
+                      id="ci-id-number"
+                      class="form-input"
+                      type="text"
+                      placeholder="ID number"
+                      data-i18n-placeholder="placeholderIdNumber"
+                      required
+                      autocomplete="off"
+                    />
+                  </div>
+                  <!-- Room -->
+                  <div class="form-group form-full">
+                    <label class="form-label" for="ci-room">
+                      <span data-i18n="labelRoom">Room</span>
+                      <span class="req">*</span>
+                    </label>
+                    <select
+                      id="ci-room"
+                      class="form-select"
+                      required
+                      onchange="onRoomChange()"
                     >
+                      <option value="" data-i18n="loadingRooms">
+                        Loading rooms…
+                      </option>
+                    </select>
+                  </div>
+                  <!-- Bed (only for common rooms) -->
+                  <div
+                    class="form-group form-full"
+                    id="ci-bed-group"
+                    style="display: none"
+                  >
+                    <label class="form-label" for="ci-bed">
+                      <span data-i18n="labelBed">Bed</span>
+                    </label>
+                    <select id="ci-bed" class="form-select">
+                      <option value="" data-i18n="placeholderBed">
+                        -- Select a bed --
+                      </option>
+                    </select>
+                  </div>
+                  <!-- Booking Type -->
+                  <div class="form-group">
+                    <label class="form-label" for="ci-booking-type">
+                      <span data-i18n="labelBookingType">Booking Type</span>
+                    </label>
+                    <select
+                      id="ci-booking-type"
+                      class="form-select"
+                      onchange="onBookingTypeChange()"
+                    >
+                      <option value="individual" data-i18n="bookingIndividual">
+                        Individual
+                      </option>
+                      <option value="group" data-i18n="bookingGroup">
+                        Group
+                      </option>
+                    </select>
+                  </div>
+                  <!-- Group Size (shown only for group) -->
+                  <div
+                    class="form-group"
+                    id="ci-group-size-group"
+                    style="display: none"
+                  >
+                    <label class="form-label" for="ci-group-size">
+                      <span data-i18n="labelGroupSize">Number of Guests</span>
+                    </label>
+                    <input
+                      id="ci-group-size"
+                      class="form-input"
+                      type="number"
+                      value="1"
+                      min="1"
+                      max="20"
+                    />
+                  </div>
+                  <!-- Check-In Date -->
+                  <div class="form-group">
+                    <label class="form-label" for="ci-checkin-date">
+                      <span data-i18n="labelCheckinDate">Check-In Date</span>
+                      <span class="req">*</span>
+                    </label>
                     <input
                       id="ci-checkin-date"
                       class="form-input"
@@ -192,20 +353,30 @@
                       required
                     />
                   </div>
+                  <!-- Expected Checkout -->
                   <div class="form-group">
-                    <label class="form-label" for="ci-checkout-date"
-                      >Expected Check-Out <span class="req">*</span></label
-                    >
+                    <label class="form-label" for="ci-checkout-date">
+                      <span data-i18n="labelCheckoutDate"
+                        >Expected Check-Out</span
+                      >
+                    </label>
                     <input
                       id="ci-checkout-date"
                       class="form-input"
                       type="date"
-                      required
                     />
+                    <div class="form-hint" data-i18n="checkoutHint">
+                      (optional — leave blank if unknown)
+                    </div>
                   </div>
                 </div>
                 <div style="margin-top: 1.5rem">
-                  <button type="submit" class="btn btn-primary btn-lg btn-full">
+                  <button
+                    type="submit"
+                    id="ci-submit-btn"
+                    class="btn btn-primary btn-lg btn-full"
+                    data-i18n="btnCheckin"
+                  >
                     ✅ Check In Guest
                   </button>
                 </div>
@@ -213,25 +384,28 @@
             </div>
           </section>
 
-          <!-- ════════ CHECK-OUT VIEW ═══════════════════════════════ -->
+          <!-- ════════ CHECK-OUT ═══════════════════════════════════ -->
           <section id="view-checkout" class="view">
             <div class="page-header">
               <div>
-                <div class="page-title">🚪 Check Out</div>
-                <div class="page-subtitle">
+                <div class="page-title" data-i18n="pageCheckoutTitle">
+                  🚪 Check Out
+                </div>
+                <div class="page-subtitle" data-i18n="pageCheckoutSub">
                   Select a guest to process checkout and view bill
                 </div>
               </div>
             </div>
-            <div id="checkout-guest-list"><!-- filled by JS --></div>
+            <div id="checkout-guest-list"></div>
           </section>
 
           <!-- Checkout Modal -->
           <div class="modal-overlay" id="checkout-modal">
-            <div class="modal">
+            <div class="modal modal-lg">
               <div class="modal-header">
                 <span class="modal-title"
-                  >Checkout — <span id="co-guest-name"></span
+                  ><span data-i18n="checkoutModalTitle">Checkout</span> —
+                  <span id="co-guest-name"></span
                 ></span>
                 <button
                   class="modal-close"
@@ -240,19 +414,121 @@
                   ✕
                 </button>
               </div>
+              <!-- Checkout Date -->
               <div class="form-group" style="margin-bottom: 1rem">
-                <label class="form-label" for="co-checkout-date"
-                  >Actual Checkout Date</label
+                <label class="form-label" for="co-checkout-date">
+                  <span data-i18n="labelActualCheckout"
+                    >Actual Checkout Date</span
+                  >
+                </label>
+                <input
+                  type="date"
+                  id="co-checkout-date"
+                  class="form-input"
+                  onchange="updateBillPreview()"
+                />
+              </div>
+
+              <!-- Bill Preview -->
+              <div class="bill-box" id="bill-preview"></div>
+
+              <!-- Discount -->
+              <div class="form-group" style="margin-top: 1rem">
+                <label class="form-label" data-i18n="labelDiscount"
+                  >Discount (Rs.)</label
                 >
-                <input type="date" id="co-checkout-date" class="form-input" />
+                <input
+                  type="number"
+                  id="co-discount"
+                  class="form-input"
+                  value="0"
+                  min="0"
+                  onchange="updateBillPreview()"
+                />
               </div>
+
+              <!-- Payment Method -->
+              <div class="form-group" style="margin-top: 1rem">
+                <label class="form-label" data-i18n="labelPaymentMethod"
+                  >Payment Method</label
+                >
+                <div class="payment-toggle">
+                  <button
+                    type="button"
+                    class="payment-opt active"
+                    data-method="cash"
+                    onclick="selectPaymentMethod('cash')"
+                  >
+                    <span>💵</span><span data-i18n="payCash">Cash</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="payment-opt"
+                    data-method="online"
+                    onclick="selectPaymentMethod('online')"
+                  >
+                    <span>📱</span><span data-i18n="payOnline">Online</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Payment Status -->
+              <div class="form-group" style="margin-top: 1rem">
+                <label class="form-label" data-i18n="labelPaymentStatus"
+                  >Payment Status</label
+                >
+                <select
+                  id="co-payment-status"
+                  class="form-select"
+                  onchange="onPaymentStatusChange()"
+                >
+                  <option value="paid" data-i18n="payStatusPaid">Paid</option>
+                  <option value="partial" data-i18n="payStatusPartial">
+                    Partial
+                  </option>
+                  <option value="loan" data-i18n="payStatusLoan">Loan</option>
+                </select>
+              </div>
+
+              <!-- Partial: amount paid -->
+              <div
+                id="co-partial-fields"
+                style="display: none"
+                class="form-group"
+                style="margin-top: 0.5rem"
+              >
+                <label class="form-label" data-i18n="labelAmountPaid"
+                  >Amount Paid Now (Rs.)</label
+                >
+                <input
+                  type="number"
+                  id="co-amount-paid"
+                  class="form-input"
+                  min="0"
+                  value=""
+                />
+              </div>
+
+              <!-- Loan/Notes -->
+              <div id="co-loan-fields" style="display: none">
+                <!-- Notes always available but highlighted for loan -->
+              </div>
+              <div class="form-group" style="margin-top: 0.5rem">
+                <label class="form-label" data-i18n="labelNotes">Notes</label>
+                <textarea
+                  id="co-notes"
+                  class="form-textarea"
+                  placeholder="e.g. Father's friend from Gorkha"
+                  data-i18n-placeholder="notesHint"
+                ></textarea>
+              </div>
+
               <input type="hidden" id="co-guest-id" />
-              <div class="bill-box" id="bill-preview">
-                <!-- filled by JS -->
-              </div>
+              <input type="hidden" id="co-payment-method" value="cash" />
               <div class="modal-footer">
                 <button
                   class="btn btn-ghost"
+                  data-i18n="btnCancel"
                   onclick="closeModal('checkout-modal')"
                 >
                   Cancel
@@ -260,6 +536,7 @@
                 <button
                   class="btn btn-success"
                   id="co-confirm-btn"
+                  data-i18n="btnConfirmCheckout"
                   onclick="confirmCheckout()"
                 >
                   ✅ Confirm Checkout
@@ -268,46 +545,42 @@
             </div>
           </div>
 
-          <!-- ════════ MEALS VIEW ════════════════════════════════════ -->
+          <!-- ════════ MEALS ══════════════════════════════════════ -->
           <section id="view-meals" class="view">
             <div class="page-header">
               <div>
-                <div class="page-title">🍽️ Meals</div>
-                <div class="page-subtitle">
+                <div class="page-title" data-i18n="pageMealsTitle">
+                  🍽️ Meals
+                </div>
+                <div class="page-subtitle" data-i18n="pageMealsSub">
                   Log meals for guests — dal bhat tracking
                 </div>
               </div>
             </div>
-
-            <div
-              style="
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 1rem;
-                align-items: start;
-              "
-            >
-              <!-- Log meal form -->
+            <div class="meals-layout">
               <div class="card">
                 <div class="section-title">Log a Meal</div>
                 <form onsubmit="submitMeal(event)">
                   <div style="display: flex; flex-direction: column; gap: 1rem">
                     <div class="form-group">
-                      <label class="form-label"
-                        >Guest <span class="req">*</span></label
-                      >
+                      <label class="form-label">
+                        <span data-i18n="labelMealGuest">Guest</span>
+                        <span class="req">*</span>
+                      </label>
                       <select
                         id="meal-guest-sel"
                         class="form-select"
                         onchange="onMealGuestChange()"
                         required
                       >
-                        <option value="">-- Select Guest --</option>
+                        <option value="" data-i18n="placeholderGuest">
+                          -- Select Guest --
+                        </option>
                       </select>
                     </div>
                     <div class="form-group">
-                      <label class="form-label"
-                        >Meal Type <span class="req">*</span></label
+                      <label class="form-label" data-i18n="labelMealType"
+                        >Meal Type</label
                       >
                       <select
                         id="meal-type"
@@ -327,19 +600,31 @@
                       </select>
                     </div>
                     <div class="form-group">
-                      <label class="form-label">Meal Time</label>
+                      <label class="form-label" data-i18n="labelMealTime"
+                        >Meal Time</label
+                      >
                       <select id="meal-time" class="form-select">
-                        <option value="breakfast">Breakfast</option>
-                        <option value="lunch" selected>Lunch</option>
-                        <option value="dinner">Dinner</option>
+                        <option value="breakfast" data-i18n="mealBreakfast">
+                          Breakfast
+                        </option>
+                        <option value="lunch" data-i18n="mealLunch" selected>
+                          Lunch
+                        </option>
+                        <option value="dinner" data-i18n="mealDinner">
+                          Dinner
+                        </option>
                       </select>
                     </div>
                     <div class="form-group">
-                      <label class="form-label">Date</label>
+                      <label class="form-label" data-i18n="labelMealDate"
+                        >Date</label
+                      >
                       <input type="date" id="meal-date" class="form-input" />
                     </div>
                     <div class="form-group">
-                      <label class="form-label">Price (Rs.)</label>
+                      <label class="form-label" data-i18n="labelMealPrice"
+                        >Price (Rs.)</label
+                      >
                       <input
                         type="number"
                         id="meal-price"
@@ -348,75 +633,163 @@
                         min="0"
                       />
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full">
+                    <button
+                      type="submit"
+                      class="btn btn-primary btn-full"
+                      data-i18n="btnLogMealSubmit"
+                    >
                       + Log Meal
                     </button>
                   </div>
                 </form>
               </div>
-
-              <!-- Guest meal history -->
-              <div>
-                <div id="meal-guest-meals"></div>
-              </div>
+              <div id="meal-guest-meals"></div>
             </div>
           </section>
 
-          <!-- ════════ ARRIVALS VIEW ════════════════════════════════ -->
+          <!-- ════════ EXTRA CHARGES ═══════════════════════════════ -->
+          <section id="view-extras" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title" data-i18n="pageExtrasTitle">
+                  🏷️ Extra Charges
+                </div>
+                <div class="page-subtitle" data-i18n="pageExtrasSub">
+                  Add extra charges for guests
+                </div>
+              </div>
+            </div>
+            <div class="meals-layout">
+              <div class="card">
+                <div class="section-title" data-i18n="btnAddExtra">
+                  Add Extra Charge
+                </div>
+                <form onsubmit="submitExtraCharge(event)">
+                  <div style="display: flex; flex-direction: column; gap: 1rem">
+                    <div class="form-group">
+                      <label class="form-label">
+                        <span data-i18n="labelMealGuest">Guest</span>
+                        <span class="req">*</span>
+                      </label>
+                      <select
+                        id="extra-guest-sel"
+                        class="form-select"
+                        onchange="onExtraGuestChange()"
+                        required
+                      >
+                        <option value="" data-i18n="placeholderGuest">
+                          -- Select Guest --
+                        </option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="labelExtraItem"
+                        >Item</label
+                      >
+                      <select
+                        id="extra-item-sel"
+                        class="form-select"
+                        onchange="onExtraItemChange()"
+                      >
+                        <option value="other" data-i18n="extraOther">
+                          — Other —
+                        </option>
+                      </select>
+                    </div>
+                    <div id="extra-other-fields">
+                      <div class="form-group">
+                        <label
+                          class="form-label"
+                          data-i18n="labelExtraOtherDesc"
+                          >Description</label
+                        >
+                        <input
+                          id="extra-other-desc"
+                          class="form-input"
+                          type="text"
+                          placeholder="e.g. Laundry, Transport"
+                        />
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="labelExtraPrice"
+                        >Price (Rs.)</label
+                      >
+                      <input
+                        type="number"
+                        id="extra-price"
+                        class="form-input"
+                        min="0"
+                      />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                      🏷️ <span data-i18n="btnAddExtra">Add Extra</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <div id="extra-guest-charges"></div>
+            </div>
+          </section>
+
+          <!-- ════════ ARRIVALS ═══════════════════════════════════ -->
           <section id="view-arrivals" class="view">
             <div class="page-header">
               <div>
-                <div class="page-title">📅 Arrivals</div>
-                <div class="page-subtitle">
+                <div class="page-title" data-i18n="pageArrivalsTitle">
+                  📅 Arrivals
+                </div>
+                <div class="page-subtitle" data-i18n="pageArrivalsSub">
                   Schedule and track upcoming guests
                 </div>
               </div>
             </div>
-
-            <div
-              style="
-                display: grid;
-                grid-template-columns: 1fr 1.5fr;
-                gap: 1rem;
-                align-items: start;
-              "
-            >
-              <!-- Add arrival form -->
+            <div class="arrivals-layout">
               <div class="card">
                 <div class="section-title">Schedule Arrival</div>
                 <form onsubmit="submitArrival(event)">
                   <div style="display: flex; flex-direction: column; gap: 1rem">
                     <div class="form-group">
-                      <label class="form-label"
-                        >Guest Name <span class="req">*</span></label
-                      >
+                      <label class="form-label">
+                        <span data-i18n="arrivalName">Guest Name</span>
+                        <span class="req">*</span>
+                      </label>
                       <input
                         id="arr-name"
                         class="form-input"
                         type="text"
                         placeholder="Full name"
+                        data-i18n-placeholder="placeholderName"
                         required
                       />
                     </div>
                     <div class="form-group">
-                      <label class="form-label">Contact</label>
+                      <label class="form-label" data-i18n="arrivalContact"
+                        >Contact</label
+                      >
                       <input
                         id="arr-contact"
                         class="form-input"
                         type="tel"
                         placeholder="98XXXXXXXX"
+                        data-i18n-placeholder="placeholderPhone"
                       />
                     </div>
                     <div class="form-group">
-                      <label class="form-label">Preferred Room</label>
+                      <label class="form-label" data-i18n="arrivalRoom"
+                        >Preferred Room</label
+                      >
                       <select id="arr-room" class="form-select">
                         <option value="">-- No room assigned yet --</option>
                       </select>
                     </div>
                     <div class="form-group">
-                      <label class="form-label"
-                        >Expected Arrival <span class="req">*</span></label
-                      >
+                      <label class="form-label">
+                        <span data-i18n="arrivalDateTime"
+                          >Expected Arrival</span
+                        >
+                        <span class="req">*</span>
+                      </label>
                       <input
                         id="arr-date"
                         class="form-input"
@@ -425,98 +798,487 @@
                       />
                     </div>
                     <div class="form-group">
-                      <label class="form-label">Notes</label>
+                      <label class="form-label" data-i18n="arrivalNotes"
+                        >Notes</label
+                      >
                       <textarea
                         id="arr-notes"
                         class="form-textarea"
                         placeholder="Any special requests…"
+                        data-i18n-placeholder="placeholderNotes"
                       ></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full">
+                    <button
+                      type="submit"
+                      class="btn btn-primary btn-full"
+                      data-i18n="btnAddArrival"
+                    >
                       + Schedule Arrival
                     </button>
                   </div>
                 </form>
               </div>
-
-              <!-- Arrivals list -->
-              <div>
-                <div id="arrivals-list"></div>
-              </div>
+              <div id="arrivals-list"></div>
             </div>
           </section>
 
-          <!-- ════════ REVENUE VIEW ═════════════════════════════════ -->
+          <!-- ════════ REVENUE ════════════════════════════════════ -->
           <section id="view-revenue" class="view">
             <div class="page-header">
               <div>
-                <div class="page-title">💰 Revenue</div>
-                <div class="page-subtitle">
+                <div class="page-title" data-i18n="pageRevenueTitle">
+                  💰 Revenue
+                </div>
+                <div class="page-subtitle" data-i18n="pageRevenueSub">
                   Income summary broken down by period
                 </div>
               </div>
             </div>
-
-            <div class="tabs">
+            <div class="period-tabs">
               <button
-                class="tab-btn active"
+                class="period-tab active"
                 data-period="day"
-                onclick="loadRevenue('day')"
+                onclick="selectRevenuePeriod('day')"
+                data-i18n="periodDay"
               >
                 Today
               </button>
               <button
-                class="tab-btn"
+                class="period-tab"
                 data-period="week"
-                onclick="loadRevenue('week')"
+                onclick="selectRevenuePeriod('week')"
+                data-i18n="periodWeek"
               >
                 This Week
               </button>
               <button
-                class="tab-btn"
+                class="period-tab"
                 data-period="month"
-                onclick="loadRevenue('month')"
+                onclick="selectRevenuePeriod('month')"
+                data-i18n="periodMonth"
               >
                 This Month
               </button>
               <button
-                class="tab-btn"
+                class="period-tab"
                 data-period="year"
-                onclick="loadRevenue('year')"
+                onclick="selectRevenuePeriod('year')"
+                data-i18n="periodYear"
               >
                 This Year
               </button>
             </div>
-
             <div class="card" style="margin-bottom: 1rem">
-              <div id="revenue-summary"><!-- filled by JS --></div>
+              <div id="revenue-content"></div>
             </div>
-
             <div class="card">
-              <div class="section-title">📈 Last 7 Days</div>
-              <div class="rev-chart" id="revenue-chart">
-                <!-- filled by JS -->
+              <div class="section-title" data-i18n="revChart7">
+                📊 Last 7 Days
               </div>
+              <div id="revenue-chart"></div>
             </div>
           </section>
 
-          <!-- ════════ HISTORY VIEW ════════════════════════════════ -->
+          <!-- ════════ HISTORY ════════════════════════════════════ -->
           <section id="view-history" class="view">
             <div class="page-header">
               <div>
-                <div class="page-title">📜 Guest History</div>
-                <div class="page-subtitle">All previous guest checkouts</div>
+                <div class="page-title" data-i18n="pageHistoryTitle">
+                  📜 Guest History
+                </div>
+                <div class="page-subtitle" data-i18n="pageHistorySub">
+                  All previous guest checkouts
+                </div>
               </div>
             </div>
-            <div id="history-list"><!-- filled by JS --></div>
+            <div class="card" style="margin-bottom: 1rem; padding: 0.75rem">
+              <input
+                id="history-search"
+                class="form-input"
+                type="search"
+                placeholder="Search by name or room..."
+                data-i18n-placeholder="historySearch"
+                oninput="onHistorySearchInput()"
+              />
+            </div>
+            <div id="history-list"></div>
+          </section>
+
+          <!-- ════════ SETTINGS ═══════════════════════════════════ -->
+          <section id="view-settings" class="view">
+            <div class="page-header">
+              <div>
+                <div class="page-title" data-i18n="pageSettingsTitle">
+                  ⚙️ Settings
+                </div>
+                <div class="page-subtitle" data-i18n="pageSettingsSub">
+                  App preferences
+                </div>
+              </div>
+            </div>
+            <div
+              style="
+                max-width: 600px;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+              "
+            >
+              <!-- Language Card -->
+              <div class="card">
+                <div class="section-title" data-i18n="langLabel">
+                  Language / भाषा
+                </div>
+                <div class="lang-cards">
+                  <button
+                    class="lang-card"
+                    data-lang="en"
+                    onclick="setLang('en')"
+                  >
+                    <span class="lang-flag"></span>
+                    <span class="lang-name">English</span>
+                  </button>
+                  <button
+                    class="lang-card"
+                    data-lang="ne"
+                    onclick="setLang('ne')"
+                  >
+                    <span class="lang-flag"></span>
+                    <span class="lang-name">नेपाली</span>
+                  </button>
+                </div>
+                <div
+                  class="form-hint"
+                  style="margin-top: 0.75rem"
+                  data-i18n="langHint"
+                >
+                  Language preference is saved automatically and persists after
+                  restart.
+                </div>
+              </div>
+
+              <!-- Server URL -->
+              <div class="card">
+                <div class="section-title" data-i18n="settingsServer">
+                  Backend Server URL
+                </div>
+                <div class="form-group" style="margin-top: 0.5rem">
+                  <input
+                    id="settings-server-url"
+                    class="form-input"
+                    type="url"
+                    placeholder="http://localhost:5000"
+                  />
+                  <div class="form-hint" data-i18n="serverHint">
+                    Change this if accessing from another device via Tailscale
+                  </div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  onclick="saveSettings()"
+                  style="margin-top: 0.5rem"
+                  data-i18n="btnSave"
+                >
+                  Save
+                </button>
+              </div>
+
+              <!-- ═══ OWNER ONLY: PIN Management ═══ -->
+              <div class="card owner-only">
+                <div class="section-title" data-i18n="sectionPins">
+                  🔑 PIN Management
+                </div>
+                <div class="form-grid" style="margin-top: 0.75rem">
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="labelOwnerPin"
+                      >Owner PIN</label
+                    >
+                    <input
+                      id="settings-owner-pin"
+                      class="form-input"
+                      type="text"
+                      maxlength="6"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="labelStaffPin"
+                      >Staff PIN</label
+                    >
+                    <input
+                      id="settings-staff-pin"
+                      class="form-input"
+                      type="text"
+                      maxlength="6"
+                    />
+                  </div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  onclick="savePins()"
+                  style="margin-top: 0.5rem"
+                  data-i18n="btnSavePins"
+                >
+                  Save PINs
+                </button>
+              </div>
+
+              <!-- ═══ OWNER ONLY: Pricing ═══ -->
+              <div class="card owner-only">
+                <div class="section-title" data-i18n="sectionPrices">
+                  💰 Pricing
+                </div>
+                <div class="form-grid" style="margin-top: 0.75rem">
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="labelAttachRate"
+                      >Attach Room Rate</label
+                    >
+                    <input
+                      id="settings-attach-rate"
+                      class="form-input"
+                      type="number"
+                      min="0"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="labelBedRate"
+                      >Bed Rate</label
+                    >
+                    <input
+                      id="settings-bed-rate"
+                      class="form-input"
+                      type="number"
+                      min="0"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="labelMealVeg"
+                      >Veg Dal Bhat</label
+                    >
+                    <input
+                      id="settings-meal-veg"
+                      class="form-input"
+                      type="number"
+                      min="0"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="labelMealEgg"
+                      >Egg Dal Bhat</label
+                    >
+                    <input
+                      id="settings-meal-egg"
+                      class="form-input"
+                      type="number"
+                      min="0"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="labelMealChicken"
+                      >Chicken Dal Bhat</label
+                    >
+                    <input
+                      id="settings-meal-chicken"
+                      class="form-input"
+                      type="number"
+                      min="0"
+                    />
+                  </div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  onclick="savePrices()"
+                  style="margin-top: 0.5rem"
+                  data-i18n="btnSavePrices"
+                >
+                  Save Prices
+                </button>
+              </div>
+
+              <!-- ═══ OWNER ONLY: Manage Rooms ═══ -->
+              <div class="card owner-only">
+                <div class="section-title" data-i18n="sectionRooms">
+                  🏠 Manage Rooms
+                </div>
+                <div id="settings-rooms-list" style="margin-top: 0.75rem"></div>
+                <button
+                  class="btn btn-outline"
+                  onclick="showAddRoomForm()"
+                  style="margin-top: 0.75rem"
+                  data-i18n="btnAddRoom"
+                >
+                  + Add Room
+                </button>
+                <form
+                  id="add-room-form"
+                  style="display: none; margin-top: 1rem"
+                  onsubmit="submitAddRoom(event)"
+                >
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="addRoomNumber"
+                        >Room Number</label
+                      >
+                      <input
+                        id="add-room-number"
+                        class="form-input"
+                        type="text"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="addRoomType"
+                        >Room Type</label
+                      >
+                      <select id="add-room-type" class="form-select">
+                        <option value="Standard">Standard</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="AC">AC</option>
+                        <option value="Suite">Suite</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="addRoomCategory"
+                        >Category</label
+                      >
+                      <select
+                        id="add-room-category"
+                        class="form-select"
+                        onchange="onAddRoomCategoryChange()"
+                      >
+                        <option value="attach" data-i18n="roomAttach">
+                          Attach
+                        </option>
+                        <option value="common" data-i18n="roomCommon">
+                          Common
+                        </option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="addRoomPrice"
+                        >Price per Night</label
+                      >
+                      <input
+                        id="add-room-price"
+                        class="form-input"
+                        type="number"
+                        min="0"
+                        value="500"
+                        required
+                      />
+                    </div>
+                    <div
+                      class="form-group"
+                      id="add-room-beds-group"
+                      style="display: none"
+                    >
+                      <label class="form-label" data-i18n="addRoomBeds"
+                        >Number of Beds</label
+                      >
+                      <input
+                        id="add-room-beds"
+                        class="form-input"
+                        type="number"
+                        min="1"
+                        value="4"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-success"
+                    style="margin-top: 0.75rem"
+                    data-i18n="btnSaveRoom"
+                  >
+                    Add Room
+                  </button>
+                </form>
+              </div>
+
+              <!-- ═══ OWNER ONLY: Extra Items ═══ -->
+              <div class="card owner-only">
+                <div class="section-title" data-i18n="sectionExtras">
+                  🏷️ Extra Items
+                </div>
+                <div
+                  id="settings-extras-list"
+                  style="margin-top: 0.75rem"
+                ></div>
+                <form
+                  onsubmit="submitAddExtraItem(event)"
+                  style="margin-top: 1rem"
+                >
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="addExtraName"
+                        >Item Name</label
+                      >
+                      <input
+                        id="add-extra-name"
+                        class="form-input"
+                        type="text"
+                        required
+                        placeholder="e.g. Laundry, Parking"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" data-i18n="addExtraPrice"
+                        >Default Price (Rs.)</label
+                      >
+                      <input
+                        id="add-extra-price"
+                        class="form-input"
+                        type="number"
+                        min="0"
+                        value="100"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-success"
+                    style="margin-top: 0.5rem"
+                    data-i18n="btnAddExtraItem"
+                  >
+                    Add Item
+                  </button>
+                </form>
+              </div>
+
+              <!-- Version -->
+              <div
+                class="card"
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <span style="font-weight: 600" data-i18n="settingsVersion"
+                  >Version</span
+                >
+                <span class="badge badge-primary">v3.0</span>
+              </div>
+            </div>
           </section>
         </main>
       </div>
-      <!-- /.main-content -->
     </div>
-    <!-- /.app-layout -->
 
+    <script src="js/i18n.js"></script>
     <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/rooms.js"></script>
+    <script src="js/checkin.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/meals.js"></script>
+    <script src="js/extras.js"></script>
+    <script src="js/arrivals.js"></script>
+    <script src="js/revenue.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/settings.js"></script>
   </body>
 </html>

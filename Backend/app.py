@@ -7,9 +7,10 @@ from routes.meals import meals_bp
 from routes.arrivals import arrivals_bp
 from routes.revenue import revenue_bp
 from routes.dashboard import dashboard_bp
+from routes.settings import settings_bp
 
 app = Flask(__name__)
-CORS(app)  # Allow Vue dev server and Tailscale clients
+CORS(app)  # Allow dev server and Tailscale clients
 
 # Initialise DB on startup
 with app.app_context():
@@ -22,11 +23,12 @@ app.register_blueprint(meals_bp)
 app.register_blueprint(arrivals_bp)
 app.register_blueprint(revenue_bp)
 app.register_blueprint(dashboard_bp)
+app.register_blueprint(settings_bp)
 
 
 @app.route("/api/health")
 def health():
-    return {"status": "ok", "app": "Guest House Management System"}
+    return {"status": "ok", "app": "Hotel Mount Monal Management System"}
 
 
 if __name__ == "__main__":

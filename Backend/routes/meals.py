@@ -4,11 +4,16 @@ from datetime import date
 
 meals_bp = Blueprint("meals", __name__)
 
-MEAL_PRICES = {
-    "veg_dalbhat":     150,
-    "chicken_dalbhat": 250,
-    "egg_dalbhat":     200,
-}
+
+def _get_meal_prices(db):
+    """Fetch meal prices from settings table."""
+    rows = db.execute("SELECT key, value FROM settings WHERE key IN ('meal_veg','meal_egg','meal_chicken')").fetchall()
+    prices = {r["key"]: float(r["value"]) for r in rows}
+    return {
+        "veg_dalbhat":     prices.get("meal_veg", 150),
+        "chicken_dalbhat": prices.get("meal_chicken", 250),
+        "egg_dalbhat":     prices.get("meal_egg", 200),
+    }
 
 
 # ── Log a meal for a guest ────────────────────────────────────────────────
@@ -20,11 +25,13 @@ def log_meal():
         if not data.get(field):
             return jsonify({"error": f"Missing field: {field}"}), 400
 
-    meal_type = data["meal_type"]
-    if meal_type not in MEAL_PRICES:
-        return jsonify({"error": f"Invalid meal_type. Choose from: {list(MEAL_PRICES.keys())}"}), 400
-
     db = get_db()
+    meal_prices = _get_meal_prices(db)
+
+    meal_type = data["meal_type"]
+    if meal_type not in meal_prices:
+        db.close()
+        return jsonify({"error": f"Invalid meal_type. Choose from: {list(meal_prices.keys())}"}), 400
 
     # Verify guest exists and is checked in
     guest = db.execute(
@@ -34,7 +41,8 @@ def log_meal():
         db.close()
         return jsonify({"error": "Guest not found or already checked out"}), 404
 
-    price = data.get("price", MEAL_PRICES[meal_type])
+    # Use provided price or default from settings
+    price = data.get("price", meal_prices[meal_type])
     meal_date = data.get("meal_date", str(date.today()))
     meal_time = data.get("meal_time", "lunch")
 

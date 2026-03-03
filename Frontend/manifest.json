@@ -1,11 +1,11 @@
 {
-  "name": "Guest House Balaju",
-  "short_name": "GuestHouse",
-  "description": "Guest House Management System — Balaju, Kathmandu",
+  "name": "Hotel Mount Monal — Balaju",
+  "short_name": "Mount Monal",
+  "description": "Hotel Mount Monal Management System — Balaju, Kathmandu",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1e2a54",
-  "theme_color": "#1e2a54",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
   "orientation": "portrait-primary",
   "icons": [
     {

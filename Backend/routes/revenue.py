@@ -6,8 +6,8 @@ revenue_bp = Blueprint("revenue", __name__)
 
 
 def _revenue_for_range(db, start: str, end: str):
-    """Return room + meal totals for a date range (inclusive)."""
-    # Room revenue: price_per_night × nights (clamped to range)
+    """Return room + meal + extras totals for a date range (inclusive)."""
+    # Room revenue
     guests = db.execute("""
         SELECT g.check_in_date, g.actual_checkout, g.expected_checkout, r.price_per_night
         FROM guests g
@@ -31,12 +31,46 @@ def _revenue_for_range(db, start: str, end: str):
     """, (start, end)).fetchone()
     meal_revenue = meals["total"] or 0
 
-    return round(room_revenue, 2), round(meal_revenue, 2)
+    # Extras revenue
+    extras = db.execute("""
+        SELECT SUM(amount) as total
+        FROM extra_charges
+        WHERE date(charged_at) BETWEEN ? AND ?
+    """, (start, end)).fetchone()
+    extras_revenue = extras["total"] or 0
+
+    # Discounts given
+    discounts = db.execute("""
+        SELECT SUM(p.discount) as total
+        FROM payments p
+        LEFT JOIN guests g ON p.guest_id = g.id
+        WHERE g.actual_checkout BETWEEN ? AND ?
+    """, (start, end)).fetchone()
+    total_discounts = discounts["total"] or 0
+
+    # Outstanding dues
+    dues = db.execute("""
+        SELECT SUM(p.total_amount - p.discount - p.amount_paid) as total
+        FROM payments p
+        LEFT JOIN guests g ON p.guest_id = g.id
+        WHERE p.payment_status IN ('partial', 'loan')
+          AND p.paid_at IS NULL
+          AND g.actual_checkout BETWEEN ? AND ?
+    """, (start, end)).fetchone()
+    total_dues = dues["total"] or 0
+
+    return {
+        "room": round(room_revenue, 2),
+        "meal": round(meal_revenue, 2),
+        "extras": round(extras_revenue, 2),
+        "discounts": round(total_discounts, 2),
+        "dues": round(total_dues, 2),
+    }
 
 
 @revenue_bp.route("/api/revenue", methods=["GET"])
 def revenue_summary():
-    period = request.args.get("period", "day")  # day | week | month | year
+    period = request.args.get("period", "day")
     today = date.today()
 
     if period == "day":
@@ -58,34 +92,42 @@ def revenue_summary():
         return jsonify({"error": "Invalid period. Use: day, week, month, year"}), 400
 
     db = get_db()
-    room_revenue, meal_revenue = _revenue_for_range(db, start, end)
+    rev = _revenue_for_range(db, start, end)
     db.close()
+
+    gross = rev["room"] + rev["meal"] + rev["extras"]
+    net_collected = gross - rev["discounts"] - rev["dues"]
 
     return jsonify({
         "period": period,
         "label": label,
         "start": start,
         "end": end,
-        "room_revenue": room_revenue,
-        "meal_revenue": meal_revenue,
-        "total": round(room_revenue + meal_revenue, 2),
+        "room_revenue": rev["room"],
+        "meal_revenue": rev["meal"],
+        "extras_revenue": rev["extras"],
+        "total_discounts": rev["discounts"],
+        "total_dues": rev["dues"],
+        "total": round(gross, 2),
+        "net_collected": round(net_collected, 2),
     })
 
 
 @revenue_bp.route("/api/revenue/chart", methods=["GET"])
 def revenue_chart():
-    """Return last 7 days daily revenue for a simple chart."""
+    """Return last 7 days daily revenue for chart."""
     today = date.today()
     db = get_db()
     data = []
     for i in range(6, -1, -1):
         d = str(today - timedelta(days=i))
-        room_rev, meal_rev = _revenue_for_range(db, d, d)
+        rev = _revenue_for_range(db, d, d)
         data.append({
             "date": d,
-            "room": room_rev,
-            "meals": meal_rev,
-            "total": round(room_rev + meal_rev, 2),
+            "room": rev["room"],
+            "meals": rev["meal"],
+            "extras": rev["extras"],
+            "total": round(rev["room"] + rev["meal"] + rev["extras"], 2),
         })
     db.close()
     return jsonify(data)
